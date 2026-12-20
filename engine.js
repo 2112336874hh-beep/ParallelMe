@@ -6,7 +6,7 @@ const paths = [
  '창업 독립 가게 카페 사업 창작 프리랜서 여행 도전 创业 开店 旅行 自由职业 咖啡 创作'
 ]
 const questions=[
- '돈 연봉 수입 월급 저축 경제 생활비 재정 비용 赚钱 钱 收入 工资 薪水 经济 存款 开销',
+ '돈 벌어 벌고 돈은 연봉 수입 월급 저축 경제 생활비 재정 비용 赚钱 钱 收入 工资 薪水 经济 存款 开销',
  '후회 힘들 어려움 단점 포기 두려움 걱정 아쉬워 잃은 后悔 困难 放弃 失去 遗憾 害怕 代价',
  '친구 가족 연애 사랑 외롭 외로워 관계 부모님 朋友 家人 恋爱 爱情 孤独 孤单 父母 关系',
  '조언 추천 어떻게 준비 시작 지금 해야 응원 建议 怎么 准备 现在 应该 鼓励 开始',
@@ -57,3 +57,4 @@ function reply(w,q,lang){
  return '「'+w.choice+'」 '+w.answers[k]+(w.reaction?' '+w.reaction:'')
 }
 if(typeof module!=='undefined') module.exports={world,reply,classify,intent}
+
