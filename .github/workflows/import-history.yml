@@ -1,0 +1,33 @@
+name: Verify and merge original development history
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-history.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == '2112336874hh-beep/ParallelMe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify seven local commits and publish without rewriting history
+        shell: bash
+        run: |
+          set -euo pipefail
+          original=b511408100f963e160b50829d43aeb459fafa099
+          if git merge-base --is-ancestor "$original" HEAD 2>/dev/null; then exit 0; fi
+          git bundle verify ParallelMe.bundle
+          git fetch ./ParallelMe.bundle refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$original"
+          test "$(git rev-list --count "$original")" = 7
+          git diff --exit-code --ignore-space-at-eol "$original" HEAD -- '*.js' '*.html' '*.css' '*.md' ':!skills/*'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --allow-unrelated-histories -s ours --no-commit "$original"
+          git checkout "$original" -- skills/parallel-review/SKILL.md
+          git commit -m 'Connect seven original development commits and restore the review skill'
+          git push origin HEAD:main
