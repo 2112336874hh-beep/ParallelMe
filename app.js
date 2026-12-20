@@ -63,7 +63,7 @@ function talk(i){
  function show(){
  log.innerHTML=owner.chats[i].map(({q,a,model})=>'<p class="me">'+escapeText(q)+'</p><p>'+escapeText(a)+'<br><small>'+escapeText(model)+'</small></p>').join('')
  log.scrollTop=log.scrollHeight
- mode.textContent=online?'Ollama · localhost':t('로컬 분류기 · 다섯 가지 주제','本地分类器 · 支持以上五个话题')
+ mode.textContent=online?'Ollama · localhost':t('로컬 분류기 · 답을 듣고 “왜?”라고 물어보세요.','本地分类器 · 收到回答后，试着追问“为什么？”')
  }
  show()
  panel.querySelectorAll('.row button').forEach((b,j)=>b.onclick=()=>{input.value=topics()[j];input.form.requestSubmit()})

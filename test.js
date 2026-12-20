@@ -25,3 +25,11 @@ test('abstain on unknown text',()=>{
  assert.equal(classify('xyz'),-1)
  assert.match(reply(world(s,0),'xyz','ko'),/아직/)
 })
+test('follow-up retrieves only this path’s earlier question and diary',()=>{
+ const a=world(s,0),b=world(s,1)
+ a.history.push({q:'후회한 적 있어?',a:'...'})
+ assert.match(reply(a,'왜?','ko'),/후회한 적 있어.*고객/)
+ assert.doesNotMatch(reply(b,'왜?','ko'),/고객|후회한 적 있어/)
+ assert.match(reply(b,'3년 후','ko'),/주말 모임/)
+ assert.match(reply(b,'여행','ko'),/달력/)
+})

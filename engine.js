@@ -13,7 +13,7 @@ const questions=[
  '행복 즐거워 보람 기뻐 좋아 만족 행복해 快乐 开心 幸福 喜欢 满足 值得'
 ]
 function grams(s){
- const a=Array.from(s.replace(/怎么样|어때|잘 벌어도/g,'').toLowerCase().replace(/[^가-힣一-龥a-z0-9]/gu,''))
+ const a=Array.from(s.replace(/怎么样|어때/g,'').toLowerCase().replace(/[^가-힣一-龥a-z0-9]/gu,''))
  return a.concat(a.slice(1).map((x,i)=>a[i]+x))
 }
 function train(rows){
@@ -52,6 +52,23 @@ function world(state,i){
  return {choice,type,years:[r[0],r[1],r[2]],reaction,answers:r.slice(3,8),history:state.chats[i].slice(-8),context:state.context}
 }
 function reply(w,q,lang){
+ const cn=lang==='zh'
+ if(/기억해|前面问|刚才问|아까|上一句/.test(q)){
+  const prev=w.history.at(-1)
+  return prev?(cn?'刚才你问我':'방금 네 질문은 ')+'「'+prev.q+'」':(cn?'这是我们第一次说话。':'우리의 첫 대화야.')
+ }
+ if(/왜|이유|为什么|为啥|具体一点/.test(q)){
+  const prev=w.history.findLast(h=>intent(h.q)>=0&&!/왜|이유|为什么|为啥|具体一点/.test(h.q))
+  if(prev){
+   const k=intent(prev.q),memory=w.years[[0,1,2,0,2][k]]
+   return '「'+prev.q+'」 '+(cn?'想起你刚才的问题，我就想到这段经历。':'그 질문을 들으니 이 기억이 떠올라. ')+memory+' '+w.answers[k]
+  }
+ }
+ if(/년 후|年后|년 뒤|年以后/.test(q)){
+  const y=q.match(/[135]/)?.[0]||'5'
+  return '「'+w.choice+'」 '+w.years[{'1':0,'3':1,'5':2}[y]]
+ }
+ if(/여행|사건|旅行|事件/.test(q))return w.reaction||(cn?'先把旅行邀请发给三个世界吧。':'먼저 세 세계에 여행 제안을 보내 줘.')
  const k=intent(q)
  if(k<0)return lang==='zh'?'这件事我还没写进日记。可以问我收入、遗憾、关系、建议或幸福感。':'아직 일기에 없는 이야기야. 수입, 후회, 관계, 조언, 행복에 대해 물어봐 줘.'
  return '「'+w.choice+'」 '+w.answers[k]+(w.reaction?' '+w.reaction:'')
