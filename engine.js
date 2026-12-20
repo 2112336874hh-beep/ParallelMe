@@ -13,7 +13,7 @@ const questions=[
  '행복 즐거워 보람 기뻐 좋아 만족 행복해 快乐 开心 幸福 喜欢 满足 值得'
 ]
 function grams(s){
- const a=Array.from(s.toLowerCase().replace(/[^가-힣一-龥a-z0-9]/gu,''))
+ const a=Array.from(s.replace(/怎么样|어때|잘 벌어도/g,'').toLowerCase().replace(/[^가-힣一-龥a-z0-9]/gu,''))
  return a.concat(a.slice(1).map((x,i)=>a[i]+x))
 }
 function train(rows){
@@ -57,4 +57,5 @@ function reply(w,q,lang){
  return '「'+w.choice+'」 '+w.answers[k]+(w.reaction?' '+w.reaction:'')
 }
 if(typeof module!=='undefined') module.exports={world,reply,classify,intent}
+
 
